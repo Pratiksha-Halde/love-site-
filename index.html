@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+  <style>
+    body{
+      margin:0; padding:0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#f0f2f5;
+      max-width:420px;
+      margin:auto;
+    }
+    header{
+      background:#075e54;
+      color:white;
+      padding:15px;
+      text-align:center;
+      font-size:18px;
+    }
+    .chat{
+      padding:15px;
+      min-height:70vh;
+      background:#e5ddd5;
+    }
+    .msg{
+      max-width:80%;
+      padding:10px 14px;
+      border-radius:15px;
+      margin:8px 0;
+      font-size:15px;
+      line-height:1.4;
+    }
+    .me{ background:#dcf8c6; margin-left:auto; }
+    .him{ background:white; }
+    .options{ text-align:center; padding:15px; }
+    button{
+      padding:10px 18px;
+      margin:5px;
+      border:none;
+      border-radius:20px;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .happy{ background:#25d366; color:white; }
+    .sad{ background:#ff4d4d; color:white; }
+    .gift{ background:#ff9800; color:white; }
+
+    img{ width:100%; border-radius:12px; margin-top:10px; }
+
+    /* Fireworks */
+    canvas{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      z-index:999;
+    }
+
+    /* Gift page */
+    .page{
+      display:none;
+      padding:20px;
+      text-align:center;
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      min-height:100vh;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Lock Screen -->
+<div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#ffdde1,#ee9ca7);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <h2 style="color:#b3005e;">For My Love ❤️</h2>
+  <p style="font-size:18px;">Unlock for <b>Dr.Dhiru❤️</b></p>
+  <input id="nameInput" placeholder="Enter password" type="password" style="padding:10px;border-radius:10px;border:none;text-align:center;">
+  <br><br>
+  <button onclick="unlock()" style="padding:10px 25px;border-radius:20px;border:none;background:#b3005e;color:white;">Unlock 💖</button>
+</div>
+
+<header id="chatHeader">💬 Chat with Dr.Dhiru❤️</header>
+
+<div id="chatPage">
+  <div class="chat" id="chat">
+    <div class="msg me">Hey my love ❤️</div>
+    <div class="msg me">How are you d? 🥺❤️</div>
+  </div>
+
+  <div class="options">
+    <button class="happy" onclick="happy()">😊 Happy</button>
+    <button class="sad" onclick="sad()">😔 Sad</button>
+  </div>
+</div>
+
+<!-- Gift Page -->
+<div id="giftPage" class="page"></div>
+
+<canvas id="fireworks"></canvas>
+<canvas id="hearts"></canvas>
+<canvas id="kisses"></canvas>
+
+<script>
+const chat = document.getElementById('chat');
+
+// ===== Chat options =====
+function happy(){
+  chat.innerHTML+=`<div class='msg him'>😊 Happy</div>`;
+  chat.innerHTML+=`<div class='msg me'>Good boy 😘 Always be happy like this ❤️</div>`;
+  chat.innerHTML+=`<div class='msg me'>I'm sorry for making uh this bad but just be happy always and be strong,<br>I miss you soo much 🥺 and i love you bae ❤️🫂</div>`;
+  
+  chat.innerHTML+=`<button class='gift' onclick='openGift("happy")'>🎁 Gift for you</button>`;
+  startFireworks();
+}
+
+function sad(){
+  chat.innerHTML+=`<div class='msg him'>😔 Sad</div>`;
+  chat.innerHTML+=`<div class='msg me'>Sorry d for making this worse but I really love you always ❤️🥺<br>I'm sry that i have made too many mistakes.</div>`;
+  chat.innerHTML+=`<button class='gift' onclick='openGift("sad")'>🎁 Gift for you</button>`;
+  startHeartRain();
+}
+
+// ===== Gift page =====
+function openGift(type){
+  document.getElementById('chatPage').style.display='none';
+  document.getElementById('giftPage').style.display='block';
+  startKissRain();
+
+  if(type==='happy'){
+    document.getElementById('giftPage').innerHTML=`
+      <h2>🎁 For You My Happy Boy ❤️</h2>
+      <img src='both.jpeg' style='width:100%;border-radius:15px;margin-top:15px;'>
+      <p>You deserve all the happiness in the world 💖</p>
+      <img src="animated.jpeg">
+      <button onclick='backChat()'>⬅ Back</button>
+    `;
+  } else {
+    document.getElementById('giftPage').innerHTML=`
+      <h2>🎁 For You My Love ❤️</h2>
+      <video controls autoplay loop muted style='width:100%;border-radius:12px;margin-top:10px;'>
+        <source src='usvid.mp4' type='video/mp4'>
+        Your browser does not support the video tag.
+      </video>
+      <p style='margin-top:10px; font-size:16px; line-height:1.5;'>
+        Even when things feel sad 🥺, remember I am always with you.<br>
+        I love you so much ❤️🫂💖
+      </p>
+      <img src='mvi.jpeg' style='width:100%;border-radius:15px;margin-top:15px;'>
+      <button onclick='backChat()'>⬅ Back</button>
+    `;
+  }
+}
+
+function backChat(){
+  document.getElementById('giftPage').style.display='none';
+  document.getElementById('chatPage').style.display='block';
+}
+
+// ===== Lock screen =====
+function unlock(){
+  const pass = document.getElementById('nameInput').value.trim();
+  if(pass === 'DP2616' || pass.toLowerCase() === 'pratiksha'){
+    document.getElementById('lockScreen').style.display='none';
+  } else {
+    alert('Wrong password 🥺 Only you & Dr.Dhiru❤️ can open this');
+  }
+}
+
+// ===== Fireworks =====
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+
+function startFireworks(){
+  for(let i=0;i<120;i++){
+    particles.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      r:Math.random()*3+1,
+      dx:(Math.random()-0.5)*8,
+      dy:(Math.random()-0.5)*8,
+      life:100
+    });
+  }
+  animate();
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.dx; p.y+=p.dy; p.life--;
+    ctx.fillStyle='hsl('+Math.random()*360+',100%,60%)';
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    if(p.life<=0) particles.splice(i,1);
+  });
+  if(particles.length>0) requestAnimationFrame(animate);
+}
+
+// ===== Heart Rain =====
+const hCanvas = document.getElementById('hearts');
+const hCtx = hCanvas.getContext('2d');
+hCanvas.width = window.innerWidth;
+hCanvas.height = window.innerHeight;
+let hearts = [];
+
+function startHeartRain(){
+  hearts=[];
+  for(let i=0;i<40;i++){
+    hearts.push({x:Math.random()*hCanvas.width,y:Math.random()*-hCanvas.height,s:Math.random()*20+10,dy:Math.random()*2+1});
+  }
+  animateHearts();
+}
+
+function animateHearts(){
+  hCtx.clearRect(0,0,hCanvas.width,hCanvas.height);
+  hearts.forEach(h=>{
+    h.y+=h.dy;
+    hCtx.font=h.s+'px serif';
+    hCtx.fillText('❤️',h.x,h.y);
+  });
+  requestAnimationFrame(animateHearts);
+}
+
+// ===== Kiss Rain =====
+const kCanvas = document.getElementById('kisses');
+const kCtx = kCanvas.getContext('2d');
+kCanvas.width = window.innerWidth;
+kCanvas.height = window.innerHeight;
+let kisses = [];
+
+function startKissRain(){
+  kisses=[];
+  for(let i=0;i<30;i++){
+    kisses.push({x:Math.random()*kCanvas.width,y:Math.random()*-kCanvas.height,s:Math.random()*22+12,dy:Math.random()*2+1});
+  }
+  animateKiss();
+}
+
+function animateKiss(){
+  kCtx.clearRect(0,0,kCanvas.width,kCanvas.height);
+  kisses.forEach(k=>{
+    k.y+=k.dy;
+    kCtx.font=k.s+'px serif';
+    kCtx.fillText('💋',k.x,k.y);
+  });
+  requestAnimationFrame(animateKiss);
+}
+
+// ===== Resize canvases =====
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  hCanvas.width = window.innerWidth;
+  hCanvas.height = window.innerHeight;
+  kCanvas.width = window.innerWidth;
+  kCanvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
